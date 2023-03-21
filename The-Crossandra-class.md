@@ -22,13 +22,13 @@ The list of rules is ordered by priority (descending).
 
 ## `Crossandra.tokenize`
 ```py
-def tokenize(self, code: str) -> list[Enum | Any]
+Crossandra.tokenize(self, code: str) -> list[Enum | Any]
 ```
 Tokenizes the input string. Returns a list of tokens.
 
 ## `Crossandra.tokenize_lines`
 ```py
-def tokenize_lines(self, code: str) -> list[list[Enum | Any]]
+Crossandra.tokenize_lines(self, code: str) -> list[list[Enum | Any]]
 ```
 Tokenizes the input string line by line. Returns a nested list of tokens, where
 each inner list corresponds to a consecutive line of the input string.
