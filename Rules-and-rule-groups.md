@@ -15,7 +15,7 @@ When `False`, the matched substring will be excluded from output.
 
 ## `Rule.apply`
 ```py
-def apply(self, target: str) -> tuple[T | str | Ignored, int] | NotApplied
+Rule.apply(self, target: str) -> tuple[T | str | Ignored, int] | NotApplied
 ```
 Checks if `target` matches the Rule's pattern. If it does, returns a tuple with
 - if the Rule's converter is `False`: the `Ignored` sentinel
