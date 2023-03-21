@@ -1,8 +1,9 @@
 # [The Crossandra class](The-Crossandra-class)
-### [`Crossandra.tokenize`](The-Crossandra-class#crossandratokenize)
-### [`Crossandra.tokenize_lines`](The-Crossandra-class#crossandratokenize_lines)
-### [Fast Mode](The-Crossandra-class#fast-mode)
+- `Crossandra.tokenize`
+- `Crossandra.tokenize_lines`
+- Fast Mode
 # [Rules and rule groups](Rules-and-rule-groups)
-## [`Rule`](Rules-and-rule-groups#rule)
-### [`Rule.apply`](Rules-and-rule-groups#ruleapply)
-## [`RuleGroup`](Rules-and-rule-groups#rulegroup)
+- `Rule`
+  - `Rule.apply`
+- `RuleGroup`
+# [Common patterns](Common-patterns)
