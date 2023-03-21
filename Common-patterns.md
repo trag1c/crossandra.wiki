@@ -1,6 +1,6 @@
 The `common` submodule is a collection of commonly used patterns.
 
-Rules:
+### Rules
 - CHAR (e.g. `'h'`)
 - LETTER (e.g. `m`)
 - WORD (e.g. `ball`)
@@ -16,7 +16,7 @@ Rules:
 - FLOAT (e.g. `1e3`)
 - SIGNED_FLOAT (e.g. `+4.3`)
 
-RuleGroups:
+### Rule groups
 - STRING (`SINGLE_QUOTED_STRING | DOUBLE_QUOTED_STRING`)
 - NUMBER (`INT | FLOAT`)
 - SIGNED_NUMBER (`SIGNED_INT | SIGNED_FLOAT`)
