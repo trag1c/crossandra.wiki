@@ -1,0 +1,59 @@
+# `Crossandra`
+```py
+Crossandra(
+    token_source: type[Enum] = Empty,
+    *,
+    ignore_whitespace: bool = False,
+    ignored_characters: str = "",
+    suppress_unknown: bool = False,
+    rules: list[Rule | RuleGroup] | None = None
+)
+```
+Creates a Crossandra tokenizer, takes the following arguments:
+- `token_source`: an enum containing all possible tokens (defaults to an empty
+  enum)
+- `ignore_whitespace`: whether spaces, tabs, newlines etc. should be ignored
+- `ignored_characters`: characters to skip during tokenization
+- `suppress_unknown`: whether unknown tokens should throw an error
+- `rules`: a list of additional rules to use
+
+The enum takes priority over the rule list.  
+The list of rules is ordered by priority (descending).
+
+## `Crossandra.tokenize`
+```py
+def tokenize(self, code: str) -> list[Enum | Any]
+```
+Tokenizes the input string. Returns a list of tokens.
+
+## `Crossandra.tokenize_lines`
+```py
+def tokenize_lines(self, code: str) -> list[list[Enum | Any]]
+```
+Tokenizes the input string line by line. Returns a nested list of tokens, where
+each inner list corresponds to a consecutive line of the input string.
+Equivalent to `[foo.tokenize(line) for line in source.splitlines()]`.
+
+## Fast Mode
+
+When all tokens are of length 1 and there are no additional rules, Crossandra
+will use a simpler tokenization method (the so called Fast Mode).
+
+> **Example:** Tokenizing noisy Brainfuck code  
+> *(tested on MacBook Air M1 (256/16) with pure Python wheels)*
+
+```py
+# Setup
+from random import choices
+from string import punctuation
+
+program = "".join(choices(punctuation, k=...))
+```
+
+k      | Default  | Fast Mode | Speedup
+:---:  | :---:    | :---:     | :---:
+10     | 0.00004s | 0.00002s  | 2x
+100    | 0.00016s | 0.00003s  | 5.3x
+1000   | 0.0015s  | 0.00013s  | 11.5x
+10000  | 0.014s   | 0.0009s   | 15.6x
+100000 | 0.29s    | 0.009s    | 32.2x
