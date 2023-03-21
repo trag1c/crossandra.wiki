@@ -2,7 +2,7 @@
 - `Crossandra.tokenize`
 - `Crossandra.tokenize_lines`
 - Fast Mode
-## [Rules and rule groups](Rules-and-rule-groups)
+# [Rules and rule groups](Rules-and-rule-groups)
 - `Rule`
   - `Rule.apply`
 - `RuleGroup`
