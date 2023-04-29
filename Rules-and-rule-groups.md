@@ -2,8 +2,10 @@
 ```py
 Rule[T](
     pattern: str,
-    converter: Callable[[str], T] | bool = True,
-    flags: RegexFlag | int = 0
+    converter: Callable[[str], T] | None = None,
+    *,
+    flags: RegexFlag | int = 0,
+    ignore: bool = False
 )
 ```
 Used for defining custom rules. `pattern` is a regex pattern to match (`flags` can be supplied).  
