@@ -3,18 +3,19 @@
 Crossandra(
     token_source: type[Enum] = Empty,
     *,
+    convert_crlf: bool = True,
     ignore_whitespace: bool = False,
     ignored_characters: str = "",
-    suppress_unknown: bool = False,
-    rules: list[Rule | RuleGroup] | None = None
+    rules: list[Rule[Any] | RuleGroup] | None = None,
+    suppress_unknown: bool = False
 )
 ```
 Creates a Crossandra tokenizer, takes the following arguments:
-- `token_source`: an enum containing all possible tokens (defaults to an empty
-  enum)
-- `ignore_whitespace`: whether spaces, tabs, newlines etc. should be ignored
-- `ignored_characters`: characters to skip during tokenization
-- `suppress_unknown`: whether unknown tokens should throw an error
+- `token_source`: an enum containing all possible tokens (defaults to an empty enum)
+- `convert_crlf`: whether `\r\n` should be converted to `\n` before tokenization
+- `ignored_characters`: a string of characters to ignore (defaults to "")
+- `ignore_whitespace`: whether spaces, tabs, newlines etc. should be ignored (defaults to False)
+- `suppress_unknown`: whether unknown token errors should be suppressed (defaults to False)
 - `rules`: a list of additional rules to use
 
 The enum takes priority over the rule list.  
