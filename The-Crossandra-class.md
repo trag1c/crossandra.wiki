@@ -21,6 +21,23 @@ Creates a Crossandra tokenizer, takes the following arguments:
 The enum takes priority over the rule list.  
 The list of rules is ordered by priority (descending).
 
+Token enums can allow a tuple of values as aliases:
+```py
+class MDStyle(Enum):
+    BOLD = "**"
+    ITALIC = ("*", "_")
+    UNDERLINE = "__"
+    STRIKETHROUGH = "~~"
+    CODE = "`"
+
+
+print(*Crossandra(MDStyle, ignore_whitespace=True).tokenize("* ** _ __"), sep="\n")
+# <MDStyle.ITALIC: ('*', '_')>
+# <MDStyle.BOLD: '**'>
+# <MDStyle.ITALIC: ('*', '_')>
+# <MDStyle.UNDERLINE: '__'>
+```
+
 ## `Crossandra.tokenize`
 ```py
 Crossandra.tokenize(self, code: str) -> list[Enum | Any]
